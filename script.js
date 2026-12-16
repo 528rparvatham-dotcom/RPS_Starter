@@ -12,15 +12,6 @@ document.getElementById('playerLabel').textContent = playerName;
 let playerWins = 0;
 let computerWins = 0;
 
-// Connect the rest of the buttons from your original HTML
-document.getElementById('paperBtn').addEventListener('click', function () {
-    playRound('Paper');
-});
-document.getElementById('scissorsBtn').addEventListener('click', function () {
-    playRound('Scissors');
-});
-document.getElementById('resetBtn').addEventListener('click', resetGame);
-
 // Helper function to get a random computer choice
 function getComputerChoice() {
     const choices = ['Rock', 'Paper', 'Scissors'];
@@ -67,7 +58,6 @@ function playRound(playerChoice) {
 
 function checkWinner() {
     if (playerWins === 2 || computerWins === 2) {
-        // Hide choice buttons and show the win banner
         document.getElementById('choiceButtons').classList.add('d-none');
         document.getElementById('winBanner').classList.remove('d-none');
 
