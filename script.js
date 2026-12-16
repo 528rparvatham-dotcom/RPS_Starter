@@ -1,58 +1,54 @@
 // Get username to use in site
-let playerName = prompt("What is your name?");
+let playerName = prompt("What is your manager name?");
 
 if (playerName === "" || playerName === null) {
     playerName = "Mr Anonymous";
 }
 
-document.getElementById('greeting').textContent = "Welcome, " + playerName + "!";
+document.getElementById('greeting').textContent = "Welcome, Manager " + playerName + "!";
 document.getElementById('playerLabel').textContent = playerName;
 
 // Set scoring variables
 let playerWins = 0;
 let computerWins = 0;
 
-// Helper function to get a random computer choice
+// Helper function to get a random computer club
 function getComputerChoice() {
-    const choices = ['Rock', 'Paper', 'Scissors'];
-    const randomIndex = Math.floor(Math.random() * choices.length);
-    return choices[randomIndex];
+    const clubs = ['Chelsea', 'Liverpool', 'Arsenal'];
+    const randomIndex = Math.floor(Math.random() * clubs.length);
+    return clubs[randomIndex];
 }
 
 // Function that plays one round of the game
 function playRound(playerChoice) {
-    console.log("Player has picked: " + playerChoice);
-
     const computerChoice = getComputerChoice();
-    console.log("Computer has picked: " + computerChoice);
 
-    // Update the images on the cards (matches images/rock.svg, paper.svg, scissors.svg)
+    // Update the crests on the cards
     document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".svg";
     document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".svg";
 
-    // Decide who won the round
+    // Decide who won the round (Chelsea > Arsenal > Liverpool > Chelsea)
     const resultText = document.getElementById('roundResult');
 
     if (playerChoice === computerChoice) {
-        resultText.textContent = "It's a tie! Both picked " + playerChoice + ".";
+        resultText.textContent = "Draw! Both picked " + playerChoice + ".";
         resultText.style.color = "var(--text-color)";
     } else if (
-        (playerChoice === 'Rock' && computerChoice === 'Scissors') ||
-        (playerChoice === 'Paper' && computerChoice === 'Rock') ||
-        (playerChoice === 'Scissors' && computerChoice === 'Paper')
+        (playerChoice === 'Chelsea' && computerChoice === 'Arsenal') ||
+        (playerChoice === 'Arsenal' && computerChoice === 'Liverpool') ||
+        (playerChoice === 'Liverpool' && computerChoice === 'Chelsea')
     ) {
         playerWins++;
         document.getElementById('playerScore').textContent = playerWins;
-        resultText.textContent = "You win! " + playerChoice + " beats " + computerChoice + ".";
+        resultText.textContent = "GOAL! " + playerChoice + " defeats " + computerChoice + "!";
         resultText.style.color = "var(--win-color)";
     } else {
         computerWins++;
         document.getElementById('computerScore').textContent = computerWins;
-        resultText.textContent = "Computer wins! " + computerChoice + " beats " + playerChoice + ".";
+        resultText.textContent = "Conceded! " + computerChoice + " defeats " + playerChoice + ".";
         resultText.style.color = "var(--lose-color)";
     }
 
-    // Check if someone reached 2 wins (Best of 3)
     checkWinner();
 }
 
@@ -63,10 +59,10 @@ function checkWinner() {
 
         const winMessage = document.getElementById('winMessage');
         if (playerWins === 2) {
-            winMessage.textContent = playerName + " wins the series!";
+            winMessage.textContent = "🏆 Full Time! " + playerName + " wins the series!";
             winMessage.style.color = "var(--win-color)";
         } else {
-            winMessage.textContent = "Computer wins the series!";
+            winMessage.textContent = "Full Time! Computer wins the series!";
             winMessage.style.color = "var(--lose-color)";
         }
     }
@@ -83,7 +79,7 @@ function resetGame() {
     document.getElementById('computerImg').src = "images/mystery.svg";
 
     const resultText = document.getElementById('roundResult');
-    resultText.textContent = "Pick rock, paper or scissors to start.";
+    resultText.textContent = "Pick Chelsea, Liverpool, or Arsenal to start.";
     resultText.style.color = "var(--text-color)";
 
     document.getElementById('winBanner').classList.add('d-none');
