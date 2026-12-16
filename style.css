@@ -1,11 +1,11 @@
 :root {
-  --main-color: #1a6fa8;
-  --accent-color: #f2a900;
-  --page-bg: #f4f6f9;
-  --card-bg: #ffffff;
-  --text-color: #1b1f2a;
-  --win-color: #1e8a4c;
-  --lose-color: #b3261e;
+  --main-color: #38003c;      /* Premier League Purple */
+  --accent-color: #00ff85;    /* Premier League Neon Green */
+  --page-bg: #13151a;         /* Dark Stadium Background */
+  --card-bg: #1e222b;         /* Dark Card Surface */
+  --text-color: #ffffff;
+  --win-color: #00ff85;
+  --lose-color: #ff2882;
 }
 
 body {
@@ -16,16 +16,18 @@ body {
 
 .site-nav {
   background-color: var(--main-color);
+  border-bottom: 4px solid var(--accent-color);
 }
 
 .site-nav .navbar-brand {
   color: #ffffff;
-  font-weight: bold;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .nav-tag {
   background-color: var(--accent-color);
-  color: var(--text-color);
+  color: var(--main-color);
   border-radius: 20px;
   padding: 4px 12px;
   font-size: 0.85rem;
@@ -34,15 +36,21 @@ body {
 
 .hero {
   background-color: var(--card-bg);
-  padding: 40px 0 28px;
-  border-bottom: 4px solid var(--accent-color);
+  padding: 36px 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero .lead {
+  color: #a0a8b8;
+  font-size: 1rem;
 }
 
 .score-box {
   background-color: var(--card-bg);
   border-radius: 12px;
   padding: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .score-label {
@@ -50,31 +58,42 @@ body {
   text-transform: uppercase;
   font-size: 0.8rem;
   letter-spacing: 1px;
+  color: #a0a8b8;
 }
 
 .score-number {
   margin: 0;
   font-size: 2.5rem;
   font-weight: bold;
-  color: var(--main-color);
+  color: var(--accent-color);
 }
 
 .choice-card {
   background-color: var(--card-bg);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.08);
 }
 
 .choice-card img {
   width: 100%;
-  max-width: 180px;
+  max-width: 160px;
+  margin-top: 10px;
 }
 
 .vs {
   font-size: 2rem;
-  font-weight: bold;
-  color: var(--accent-color);
+  font-weight: 900;
+  color: #ffffff;
+  background-color: #262b36;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  width: 75px;
+  height: 75px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
 }
 
@@ -84,21 +103,36 @@ body {
   min-height: 2rem;
 }
 
+/* Club Pill Buttons */
 .btn-choice {
-  background-color: var(--main-color);
-  color: #ffffff;
+  background-color: #cbd5e1;
+  color: #13151a;
   font-weight: bold;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-choice:hover {
-  background-color: var(--text-color);
+  transform: translateY(-3px);
   color: #ffffff;
 }
 
+.btn-chelsea:hover {
+  background-color: #034694;
+}
+
+.btn-liverpool:hover {
+  background-color: #c8102e;
+}
+
+.btn-arsenal:hover {
+  background-color: #ef0107;
+}
+
 .win-banner {
-  background-color: var(--card-bg);
+  background-color: var(--main-color);
   border: 4px solid var(--accent-color);
   border-radius: 16px;
   padding: 28px;
@@ -107,15 +141,20 @@ body {
 
 .btn-reset {
   background-color: var(--accent-color);
-  color: var(--text-color);
+  color: var(--main-color);
   font-weight: bold;
   padding: 10px 28px;
-  border-radius: 10px;
+  border-radius: 30px;
   margin-top: 12px;
+}
+
+.btn-reset:hover {
+  background-color: #ffffff;
+  color: var(--main-color);
 }
 
 .site-footer {
   padding: 24px 0;
   font-size: 0.85rem;
-  color: #5b6478;
+  color: #6c7589;
 }
