@@ -61,9 +61,11 @@ function checkWinner() {
         if (playerWins === 2) {
             winMessage.textContent = "🏆 Full Time! " + playerName + " wins the series!";
             winMessage.style.color = "var(--win-color)";
+            triggerGoalVideo("YOU WON!");
         } else {
             winMessage.textContent = "Full Time! Computer wins the series!";
             winMessage.style.color = "var(--lose-color)";
+            triggerGoalVideo("COMPUTER WON!");
         }
     }
 }
@@ -84,4 +86,17 @@ function resetGame() {
 
     document.getElementById('winBanner').classList.add('d-none');
     document.getElementById('choiceButtons').classList.remove('d-none');
+}
+
+// Broadcast celebration overlay logic
+const goalOverlay = document.getElementById('goalOverlay');
+
+function triggerGoalVideo(scorerText) {
+    document.getElementById('videoGoalText').textContent = scorerText;
+    goalOverlay.classList.remove('d-none');
+
+    // Automatically close the celebration after 3 seconds
+    setTimeout(function() {
+        goalOverlay.classList.add('d-none');
+    }, 3000);
 }
