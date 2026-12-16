@@ -65,16 +65,16 @@
         <button class="btn btn-choice w-100" id="rockBtn" onclick="playRound('Rock')">Rock</button>
       </div>
       <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn">Paper</button>
+        <button class="btn btn-choice w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
       </div>
       <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn">Scissors</button>
+        <button class="btn btn-choice w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
       </div>
     </section>
 
     <section class="win-banner text-center d-none" id="winBanner">
       <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
+      <button class="btn btn-reset" id="resetBtn" onclick="resetGame()">Play Again</button>
     </section>
 
   </main>
