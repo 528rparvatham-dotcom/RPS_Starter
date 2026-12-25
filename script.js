@@ -27,7 +27,7 @@ function playRound(playerChoice) {
     document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".svg";
     document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".svg";
 
-    // Decide who won the round (Chelsea > Arsenal > Liverpool > Chelsea)
+    // Decide who won the round (Chelsea beats Arsenal, Arsenal beats Liverpool, Liverpool beats Chelsea)
     const resultText = document.getElementById('roundResult');
 
     if (playerChoice === computerChoice) {
@@ -99,4 +99,15 @@ function triggerGoalVideo(scorerText) {
     setTimeout(function() {
         goalOverlay.classList.add('d-none');
     }, 3000);
+}
+
+// Rules pop-up logic
+const rulesOverlay = document.getElementById('rulesOverlay');
+
+function openRules() {
+    rulesOverlay.classList.remove('d-none');
+}
+
+function closeRules() {
+    rulesOverlay.classList.add('d-none');
 }
