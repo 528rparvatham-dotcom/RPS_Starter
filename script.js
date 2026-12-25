@@ -2,7 +2,7 @@
 let playerName = prompt("What is your manager name?");
 
 if (playerName === "" || playerName === null) {
-    playerName = "Mr Anonymous";
+    playerName = "Player";
 }
 
 document.getElementById('greeting').textContent = "Welcome, Manager " + playerName + "!";
@@ -31,7 +31,7 @@ function playRound(playerChoice) {
     const resultText = document.getElementById('roundResult');
 
     if (playerChoice === computerChoice) {
-        resultText.textContent = "Draw! Both picked " + playerChoice + ".";
+        resultText.textContent = "Draw! " + playerName + " picked " + playerChoice + " and Computer picked " + computerChoice + ".";
         resultText.style.color = "var(--text-color)";
     } else if (
         (playerChoice === 'Chelsea' && computerChoice === 'Arsenal') ||
@@ -40,12 +40,12 @@ function playRound(playerChoice) {
     ) {
         playerWins++;
         document.getElementById('playerScore').textContent = playerWins;
-        resultText.textContent = "GOAL! " + playerChoice + " defeats " + computerChoice + "!";
+        resultText.textContent = "GOAL! " + playerName + "'s " + playerChoice + " defeats Computer's " + computerChoice + "!";
         resultText.style.color = "var(--win-color)";
     } else {
         computerWins++;
         document.getElementById('computerScore').textContent = computerWins;
-        resultText.textContent = "Conceded! " + computerChoice + " defeats " + playerChoice + ".";
+        resultText.textContent = "Conceded! Computer's " + computerChoice + " defeats " + playerName + "'s " + playerChoice + ".";
         resultText.style.color = "var(--lose-color)";
     }
 
@@ -56,6 +56,7 @@ function checkWinner() {
     if (playerWins === 2 || computerWins === 2) {
         document.getElementById('choiceButtons').classList.add('d-none');
         document.getElementById('winBanner').classList.remove('d-none');
+        document.body.classList.add('series-over');
 
         const winMessage = document.getElementById('winMessage');
         if (playerWins === 2) {
@@ -84,6 +85,7 @@ function resetGame() {
     resultText.textContent = "Pick Chelsea, Liverpool, or Arsenal to start.";
     resultText.style.color = "var(--text-color)";
 
+    document.body.classList.remove('series-over');
     document.getElementById('winBanner').classList.add('d-none');
     document.getElementById('choiceButtons').classList.remove('d-none');
 }
