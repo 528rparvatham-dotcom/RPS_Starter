@@ -23,9 +23,9 @@ function getComputerChoice() {
 function playRound(playerChoice) {
     const computerChoice = getComputerChoice();
 
-    // Update the crests on the cards
-    document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".svg";
-    document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".svg";
+    // Update the logos on the cards
+ document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".png";
+document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".png";
 
     // Decide who won the round (Chelsea beats Arsenal, Arsenal beats Liverpool, Liverpool beats Chelsea)
     const resultText = document.getElementById('roundResult');
