@@ -12,6 +12,13 @@ document.getElementById('playerLabel').textContent = playerName;
 let playerWins = 0;
 let computerWins = 0;
 
+// Exact image path for each club
+const clubImages = {
+    Chelsea: "images/chelsea.png",
+    Liverpool: "images/liverpool.jpeg",
+    Arsenal: "images/arsenal.png"
+};
+
 // Helper function to get a random computer club
 function getComputerChoice() {
     const clubs = ['Chelsea', 'Liverpool', 'Arsenal'];
@@ -23,9 +30,9 @@ function getComputerChoice() {
 function playRound(playerChoice) {
     const computerChoice = getComputerChoice();
 
-    // Update the logos on the cards
- document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".png";
-document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".png";
+    // Update the crests on the cards
+    document.getElementById('playerImg').src = clubImages[playerChoice];
+    document.getElementById('computerImg').src = clubImages[computerChoice];
 
     // Decide who won the round (Chelsea beats Arsenal, Arsenal beats Liverpool, Liverpool beats Chelsea)
     const resultText = document.getElementById('roundResult');
