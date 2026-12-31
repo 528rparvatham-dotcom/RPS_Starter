@@ -432,3 +432,32 @@ body.series-over .scorebug {
   border: 3px solid var(--accent-color);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
+
+/* ===== MOBILE LAYOUT (screens 600px wide or smaller) ===== */
+@media (max-width: 600px) {
+  .crest-img {
+    width: 95px;
+    height: 95px;
+    padding: 10px;
+  }
+
+  .choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-club {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+
+  .club-card {
+    padding: 16px;
+  }
+
+  h1, #greeting {
+    font-size: 1.35rem;
+  }
+}
