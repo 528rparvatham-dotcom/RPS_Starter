@@ -164,7 +164,7 @@ body.series-over .scorebug {
 }
 
 /* =========================================
-   ARENA CARDS
+   ARENA CARDS & CIRCULAR CREST BADGES
    ========================================= */
 .club-card {
   background-color: var(--card-bg);
@@ -187,9 +187,14 @@ body.series-over .scorebug {
 }
 
 .crest-img {
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 22px;
+  border: 3px solid var(--accent-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 /* =========================================
@@ -422,23 +427,14 @@ body.series-over .scorebug {
   to   { opacity: 1; }
 }
 
-.crest-img {
-  width: 130px;
-  height: 130px;
-  object-fit: contain;
-  background-color: #ffffff;
-  border-radius: 50%;
-  padding: 14px;
-  border: 3px solid var(--accent-color);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-}
-
-/* ===== MOBILE LAYOUT (screens 600px wide or smaller) ===== */
+/* =========================================
+   MOBILE LAYOUT (screens 600px wide or smaller)
+   ========================================= */
 @media (max-width: 600px) {
   .crest-img {
     width: 95px;
     height: 95px;
-    padding: 10px;
+    padding: 16px;
   }
 
   .choice-buttons {
