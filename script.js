@@ -12,11 +12,11 @@ document.getElementById('playerLabel').textContent = playerName;
 let playerWins = 0;
 let computerWins = 0;
 
-// Exact image path for each club
+// image path for each club
 const clubImages = {
-    Chelsea: "images/chelsea.png",
-    Liverpool: "images/liverpool.jpeg",
-    Arsenal: "images/arsenal.png"
+    Chelsea: "images/Chelsea.png",
+    Liverpool: "images/Liverpool.jpeg",
+    Arsenal: "images/Arsenal.png"
 };
 
 // Helper function to get a random computer club
