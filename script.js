@@ -12,7 +12,7 @@ document.getElementById('playerLabel').textContent = playerName;
 let playerWins = 0;
 let computerWins = 0;
 
-// image path for each club
+// Exact image path for each club (matches your images/ folder)
 const clubImages = {
     Chelsea: "images/Chelsea.png",
     Liverpool: "images/Liverpool.jpeg",
