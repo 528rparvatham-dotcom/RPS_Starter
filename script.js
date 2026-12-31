@@ -67,7 +67,7 @@ function checkWinner() {
 
         const winMessage = document.getElementById('winMessage');
         if (playerWins === 2) {
-            winMessage.textContent = "🏆 Full Time! " + playerName + " wins the series!";
+            winMessage.textContent = " Full Time! " + playerName + " wins the series!";
             winMessage.style.color = "var(--win-color)";
             triggerGoalVideo("YOU WON!");
         } else {
