@@ -67,13 +67,13 @@ function checkWinner() {
 
         const winMessage = document.getElementById('winMessage');
         if (playerWins === 2) {
-            winMessage.textContent = " Full Time! " + playerName + " wins the series!";
+            winMessage.textContent = "🏆 Full Time! " + playerName + " wins the series!";
             winMessage.style.color = "var(--win-color)";
-            triggerGoalVideo("YOU WON!");
+            triggerGoalVideo("YOU WON!", false);
         } else {
             winMessage.textContent = "Full Time! Computer wins the series!";
             winMessage.style.color = "var(--lose-color)";
-            triggerGoalVideo("COMPUTER WON!");
+            triggerGoalVideo("COMPUTER WON!", true);
         }
     }
 }
@@ -100,8 +100,9 @@ function resetGame() {
 // Broadcast celebration overlay logic
 const goalOverlay = document.getElementById('goalOverlay');
 
-function triggerGoalVideo(scorerText) {
+function triggerGoalVideo(scorerText, isComputerWin) {
     document.getElementById('videoGoalText').textContent = scorerText;
+    goalOverlay.classList.toggle('computer-win', isComputerWin);
     goalOverlay.classList.remove('d-none');
 
     // Automatically close the celebration after 3 seconds

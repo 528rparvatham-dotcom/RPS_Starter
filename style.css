@@ -314,6 +314,29 @@ body.series-over .scorebug {
   text-shadow: 0 4px 20px rgba(0, 255, 133, 0.6);
 }
 
+/* Red celebration theme when the Computer wins */
+.video-overlay.computer-win {
+  background: radial-gradient(circle at center, #7a0022 0%, #3d0011 60%, #140006 100%);
+}
+
+.video-overlay.computer-win .pl-stripe-bg {
+  background: linear-gradient(90deg, transparent, rgba(255, 40, 130, 0.35), rgba(255, 70, 70, 0.35), transparent);
+}
+
+.video-overlay.computer-win .celebration-card {
+  border-color: var(--lose-color);
+  box-shadow: 0 0 50px rgba(255, 40, 130, 0.55), 0 20px 40px rgba(0, 0, 0, 0.75);
+}
+
+.video-overlay.computer-win .celebration-kicker {
+  background-color: var(--lose-color);
+  color: #ffffff;
+}
+
+.video-overlay.computer-win .celebration-title {
+  text-shadow: 0 4px 20px rgba(255, 40, 130, 0.75);
+}
+
 /* =========================================
    RULES / MATCHUP POP-UP MODAL
    ========================================= */
